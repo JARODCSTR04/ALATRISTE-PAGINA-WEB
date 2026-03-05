@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Corporativo Alatriste</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Send+Flowers&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f3ecdc;
+            padding-top: 76px; 
+            overflow-x: hidden; 
+        }
+
+        /* ================= ANIMACIONES DE ENTRADA ================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anim-fade-up {
+            opacity: 0; 
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* ================= NAVBAR ================= */
+        .navbar-custom {
+            background-color: #1a1a1a;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            color: #e0ba63 !important;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+        .navbar-custom .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            margin-left: 15px;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active {
+            color: #e0ba63 !important;
+        }
+
+        /* ================= HEADER NOSOTROS ================= */
+        .page-header {
+            padding: 80px 20px 40px 20px;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+        .header-divider {
+            width: 80px;
+            height: 3px;
+            background-color: #e0ba63;
+            margin: 0 auto 20px auto;
+        }
+        .page-header p {
+            color: #555;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ================= SECCIONES (Historia y Visión) - Rediseñadas ================= */
+        .about-section {
+            padding: 40px 20px 60px 20px;
+            position: relative; /* Necesario para el fondo de marca */
+        }
+        
+        /* Monograma sutil de fondo de marca */
+        .about-section::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="10" y="70" font-family="Playfair Display" font-size="60" fill="rgba(224, 186, 99, 0.03)">CA</text></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* Estilo para el título cursivo y dorado */
+        .page-header-cursive h1 {
+            font-family: 'Send Flowers', cursive !important;
+            font-size: 2.5rem !important;
+            font-weight: normal !important;
+            color: #e0ba63 !important;
+            margin-bottom: 10px !important;
+        }
+
+        /* Contenedor de texto mejorado con un marco sutil */
+        .about-text-container {
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border-left: 4px solid #e0ba63;
+        }
+
+        .about-text-container h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+        }
+        .about-text-container p {
+            font-family: sans-serif;
+            color: #444;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .img-zoom-wrapper {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            height: 100%;
+        }
+        .img-zoom-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 400px;
+            transition: transform 0.8s ease;
+        }
+        .img-zoom-wrapper:hover img {
+            transform: scale(1.06);
+        }
+
+        /* ================= PILARES ================= */
+        .values-section {
+            padding: 20px 20px 80px 20px;
+            text-align: center;
+        }
+        .values-section h2 {
+            font-size: 2.2rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .value-card {
+            background-color: #ffffff;
+            padding: 35px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: all 0.4s ease;
+            border-top: 4px solid #1a1a1a;
+        }
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-top-color: #e0ba63;
+        }
+        .value-card h4 {
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .value-card:hover h4 {
+            color: #e0ba63;
+        }
+        .value-card p {
+            font-family: sans-serif;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 20px 0;
+        }
+        footer h5 {
+            color: #e0ba63;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        footer p {
+            color: #aaa;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .footer-line {
+            border-color: #333;
+            margin: 40px 0 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Corporativo Alatriste SC</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background-color: #e0ba63;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link active" href="nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header anim-fade-up page-header-cursive">
+    <div class="container">
+        <h1>Nuestra Firma</h1>
+        <div class="header-divider"></div>
+        <p>Conoce el respaldo, la filosofía y el compromiso institucional que hacen de Corporativo Alatriste tu mejor aliado estratégico.</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            
+            <div class="col-lg-6 anim-fade-up delay-1">
+                <div class="about-text-container">
+                    <h2>Solidez y Experiencia</h2>
+                    <p>En <strong>Corporativo Empresarial Alatriste SC</strong>, entendemos que el entorno fiscal y contable requiere más que solo cumplir con obligaciones; requiere una visión estratégica que proteja el patrimonio y fomente el crecimiento de nuestros clientes.</p>
+                    <p>Nuestra firma nació con el propósito de ofrecer un servicio integral, donde la atención personalizada y el rigor técnico se combinan para brindar tranquilidad a empresarios y directivos. No somos solo contadores, somos estrategas de negocios.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6 anim-fade-up delay-2">
+                <div class="img-zoom-wrapper">
+                    <img src="imagenes/OFICINA.jpeg" alt="Sala de Juntas Corporativo Alatriste">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="values-section anim-fade-up delay-3">
+    <div class="container">
+        <h2>Nuestros Pilares</h2>
+        <div class="row g-4">
+            
+            <div class="col-md-4">
+                <div class="value-card">
+                    <h4>Confidencialidad</h4>
+                    <p>Manejamos la información de tu empresa con el más estricto rigor ético y profesional. Tu tranquilidad es nuestra prioridad.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="value-card">
+                    <h4>Precisión Técnica</h4>
+                    <p>Nos mantenemos en constante actualización sobre las normativas vigentes para garantizar que cada estrategia sea impecable.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="value-card">
+                    <h4>Enfoque Estratégico</h4>
+                    <p>No solo registramos el pasado contable; analizamos los datos para proyectar el futuro y detonar el crecimiento de tu negocio.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="about-section" style="padding-bottom: 80px;">
+    <div class="container">
+        <div class="row align-items-center g-5 flex-lg-row-reverse">
+            
+            <div class="col-lg-6 anim-fade-up delay-1">
+                <div class="about-text-container">
+                    <h2>Misión y Visión</h2>
+                    <p><strong>Nuestra Misión:</strong> Proveer soluciones contables y fiscales de la más alta calidad, traduciendo la complejidad del marco normativo en estrategias claras y rentables para nuestros clientes.</p>
+                    <p><strong>Nuestra Visión:</strong> Consolidarnos como la firma consultora de referencia en el occidente del país, reconocidos por nuestra integridad, innovación y resultados comprobables.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6 anim-fade-up delay-2">
+                <div class="img-zoom-wrapper">
+                    <img src="imagenes/CRITSAL.jpeg" alt="Logo Cristal Corporativo Alatriste">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>Corporativo Alatriste SC</h5>
+                <p>Soluciones contables, fiscales y empresariales en Guadalajara, Jalisco.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Contacto Directo</h5>
+                <p>📞 Teléfono: 33 0000 0000</p>
+                <p>💬 WhatsApp: 33 0000 0000</p>
+                <p>📧 correo@alatriste.com</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Ubicación</h5>
+                <p>Guadalajara, Jalisco, México</p>
+            </div>
+        </div>
+        <hr class="footer-line">
+        <div class="text-center" style="color:#666; font-size: 0.85rem;">
+            © 2026 Corporativo Empresarial Alatriste. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
